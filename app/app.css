@@ -1,0 +1,76 @@
+/* Additions on top of the original style.css so the widget markup runs in a browser.
+   The layout is fluid: 360×640 inside the desktop phone frame, full screen on a phone. */
+html, body { width: 100%; height: 100%; overflow: hidden; -webkit-text-size-adjust: 100%; }
+body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+input, textarea { user-select: text; -webkit-user-select: text; }
+#container { width: 100%; height: 100%; overflow: hidden; }
+#content { height: calc(100% - 62px - 77px); -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+#content::-webkit-scrollbar { width: 4px; }
+#content::-webkit-scrollbar-thumb { background: #b4cdc8; border-radius: 2px; }
+a { cursor: pointer; }
+
+/* Phones with a notch / home bar (PWA standalone) */
+#title.top_bar { padding-top: env(safe-area-inset-top); box-sizing: content-box; background-color: #3b9880; }
+#buttons_bottom.buttons_bottom { padding-bottom: env(safe-area-inset-bottom); }
+@supports (padding: env(safe-area-inset-top)) {
+  #content { height: calc(100% - 62px - 77px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+}
+
+/* Bottom menu: spread the five buttons over the full width */
+#buttons_bottom.buttons_bottom { display: flex; padding-top: 2px; }
+#buttons_bottom.buttons_bottom .button_container { flex: 1 1 0; width: auto; float: none; }
+#buttons_bottom .bottom_button { width: 100%; background-position: center 8px !important; background-repeat: no-repeat !important; }
+#buttons_bottom.buttons_bottom .separator { flex: none; float: none; }
+#inbox_mail { right: calc(10% - 20px); }
+
+/* Tabs: no pagination arrows, swipe sideways when they don't fit */
+.tabs_arrows_container .tabs { float: none; width: 100%; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; box-sizing: border-box; }
+.tabs_arrows_container .tabs::-webkit-scrollbar { display: none; }
+.tab { min-width: 0; padding: 14px 12px 4px; font-size: 20px; }
+.tabs .first { margin-left: 8px; }
+.tab_pagination, .hide_scroller { display: none !important; }
+
+/* Login */
+#welcome { text-align: center; padding: 26px 16px 10px; }
+#welcome .welcome_logo { width: 82px; height: 82px; display: block; margin: 0 auto 10px; }
+#welcome .welcome_text { font: bold 26px tahoma, verdana, arial, sans-serif; color: #333; }
+#welcome .welcome_sub { font: 15px tahoma, verdana, arial, sans-serif; color: #777; margin: 6px 0 18px; }
+#welcome #login_login_button { float: none; display: inline-block; }
+#login .static_loading_screen, #static_loading_screen .static_loading_screen { width: 100%; }
+
+/* Lists */
+.ul_list li .cell { text-align: left; vertical-align: middle; }
+.ul_list li .cell.event_command, .ul_list li .cell.call { text-align: center; }
+.ul_list li .img.cell { width: 58px; padding: 6px; }
+.ul_list .img img { width: 50px; height: 50px; object-fit: cover; display: block; }
+.ul_list li { transition: background-color .12s; }
+.ul_list .event_description .event_added_photo { width: 90px; height: 68px; object-fit: cover; }
+.ul_list .event_icon img { width: 16px; height: 16px; }
+.user_data .user_img, #user_image_picture { width: 100px; height: 100px; object-fit: cover; }
+#event_description_image { width: 100px; height: 100px; object-fit: cover; }
+.conversation .image img { width: 44px; height: 44px; object-fit: cover; }
+.album_image_container .cropper img, .image_container .cropper img { width: 100%; height: 100%; object-fit: cover; }
+.photos_container { text-align: center; }
+
+/* Opened directly on a wide screen (e.g. installed app on a desktop): phone-width column in the middle */
+@media (min-width: 600px) {
+  html.toplevel { background: #e9ebee; }
+  html.toplevel body { max-width: 420px; margin: 0 auto; box-shadow: 0 0 40px rgba(0, 0, 0,.18); background: #ffffff; position: relative; }
+  html.toplevel .pop_up.center { position: absolute; }
+}
+
+/* Toast for actions that are not part of the sample app */
+#demo_toast {
+  position: absolute; left: 20px; right: 20px; bottom: calc(95px + env(safe-area-inset-bottom)); z-index: 10000;
+  background: rgba(59, 152, 128, .95); color: #ffffff; font: bold 16px tahoma, verdana, arial, sans-serif;
+  padding: 12px; text-align: center; border-radius: 6px; opacity: 0; transition: opacity .25s; pointer-events: none;
+}
+#demo_toast.show { opacity: 1; }
+
+/* Photo viewer */
+.photo_view { background: #000000; }
+#photo_view_photo_viewer_content { width: 100%; height: 100%; position: absolute; top: 0; left: 0; }
+#photo_view_photo_viewer_content td { text-align: center; vertical-align: middle; background: #000000; }
+#photo_view_photo_viewer_content img { max-width: 100%; max-height: calc(100vh - 150px); }
+#photo_view_portrait_title_bar { position: relative; z-index: 2; padding-top: env(safe-area-inset-top); }
+#photo_view_portrait_controls { z-index: 2; padding-bottom: env(safe-area-inset-bottom); }

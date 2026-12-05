@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3b9880">
+<title>Pheuan</title>
+<meta name="description" content="Pheuan: a click-through sample social app in the style of a 2010 phone widget.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pheuan">
+<script>
+  // Phones (and the installed app on a phone) go straight to the full-screen app.
+  (function () {
+    var narrow = Math.min(screen.width, window.innerWidth) < 600;
+    var touch = matchMedia("(hover: none) and (pointer: coarse)").matches;
+    if (narrow && touch) location.replace("app/index.html");
+  })();
+</script>
+<style>
+  :root {
+    --bg-1: #eef1f7; --bg-2: #dfe5f1; --ink: #1c211f; --muted: #60706a; --brand: #3b9880; --line: rgba(0, 0, 0,.08);
+    --chip: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg-1: #151c1a; --bg-2: #0d1211; --ink: #e4e6eb; --muted: #9aaaa5; --line: rgba(255, 255, 255,.08); --chip: #232d2b; }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; color: var(--ink); font-family: Tahoma, Verdana, "Segoe UI", Arial, sans-serif;
+    background: radial-gradient(1200px 700px at 50% 35%, var(--bg-1), var(--bg-2));
+    display: grid; place-items: center; overflow: hidden;
+  }
+  .stage { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 16px; }
+  .title { display: flex; align-items: center; gap: 12px; }
+  .title img { width: 40px; height: 40px; border-radius: 9px; box-shadow: 0 2px 6px rgba(0, 0, 0,.2); }
+  .title h1 { margin: 0; font-size: 18px; line-height: 1.2; }
+  .title p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+
+  /* Phone (a dark touch handset of the era: 360×640 screen, earpiece, one menu key) */
+  .phone-wrap { position: relative; }
+  .phone {
+    position: relative; width: 404px; padding: 62px 22px 84px; border-radius: 44px;
+    background: linear-gradient(150deg, #4a5653 0%, #262d2b 38%, #171b1a 70%, #2c3533 100%);
+    box-shadow: inset 0 0 0 2px #5c6865, inset 0 0 0 6px #1a1e1d, 0 30px 70px rgba(0, 0, 0,.45), 0 6px 18px rgba(0, 0, 0,.3);
+    transform-origin: top center;
+  }
+  .phone .ear { position: absolute; top: 30px; left: 50%; width: 70px; height: 7px; margin-left: -35px; border-radius: 4px;
+                background: repeating-linear-gradient(90deg, #080a09 0 3px, #222222 3px 5px); }
+  .phone .cam { position: absolute; top: 28px; left: 50%; margin-left: 52px; width: 10px; height: 10px; border-radius: 50%;
+                background: radial-gradient(circle at 35% 35%, #4a7a6d, #0a0d0c 60%); }
+  .phone .screen { width: 360px; height: 640px; background: #000000; border-radius: 3px; overflow: hidden;
+                   box-shadow: 0 0 0 4px #050606, 0 0 0 5px #3a4341; }
+  .phone iframe { width: 360px; height: 640px; border: 0; display: block; background: #ffffff; }
+  .phone .key { position: absolute; bottom: 26px; left: 50%; width: 76px; height: 34px; margin-left: -38px; border-radius: 17px;
+                background: linear-gradient(#343d3b, #171b1a); box-shadow: inset 0 0 0 1px #576360, 0 1px 0 rgba(255, 255, 255,.06); cursor: pointer; }
+  .phone .key::after { content: ""; position: absolute; left: 50%; top: 50%; width: 18px; height: 12px; margin: -6px 0 0 -9px;
+                       border: 2px solid #a3a8b0; border-radius: 2px; }
+  .phone .key:active { background: linear-gradient(#202624, #2c3432); }
+  .phone .side { position: absolute; right: -3px; width: 4px; border-radius: 0 3px 3px 0; background: #3a4341; }
+
+  .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; max-width: 520px; }
+  .chip { font-size: 12.5px; color: var(--muted); background: var(--chip); border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; }
+  .btn { font: bold 13px Tahoma, Verdana, sans-serif; color: #ffffff; background: var(--brand); border: 0; border-radius: 999px;
+         padding: 9px 16px; cursor: pointer; box-shadow: 0 2px 6px rgba(59, 152, 128,.35); }
+  .btn:hover { filter: brightness(1.08); }
+  .btn[hidden] { display: none; }
+</style>
+</head>
+<body>
+  <main class="stage">
+    <div class="title">
+      <img src="icons/icon-192.png" alt="">
+      <div>
+        <h1>Pheuan</h1>
+        <p>A 2010-style phone social app · click-through demo</p>
+      </div>
+    </div>
+
+    <div class="phone-wrap" id="phoneWrap">
+      <div class="phone" id="phone">
+        <span class="ear"></span><span class="cam"></span>
+        <span class="side" style="top:120px;height:46px"></span><span class="side" style="top:180px;height:70px"></span>
+        <div class="screen"><iframe id="app" src="app/index.html" title="Pheuan demo"></iframe></div>
+        <button class="key" id="homeKey" aria-label="Menu key: go to Home"></button>
+      </div>
+    </div>
+
+    <div class="bar">
+      <span class="chip">Sample people, posts and photos, nothing is sent anywhere</span>
+      <button class="btn" id="installBtn" hidden>Install app</button>
+    </div>
+  </main>
+
+<script>
+  // Fit the phone to the window height (and width) without scrolling.
+  (function () {
+    var phone = document.getElementById('phone'), wrap = document.getElementById('phoneWrap');
+    var W = 404, H = 62 + 640 + 84;
+    function fit() {
+      var room = window.innerHeight - 150, roomW = window.innerWidth - 32;
+      var k = Math.min(1, room / H, roomW / W);
+      phone.style.transform = k < 1 ? 'scale(' + k + ')' : '';
+      wrap.style.width = (W * k) + 'px'; wrap.style.height = (H * k) + 'px';
+      phone.style.position = 'absolute'; phone.style.left = '0'; phone.style.top = '0';
+      phone.style.transformOrigin = 'top left';
+    }
+    window.addEventListener('resize', fit); fit();
+  })();
+
+  // The hardware menu key jumps to Home, like the phone's own key would leave the app; here it opens the News Feed.
+  document.getElementById('homeKey').addEventListener('click', function () {
+    try { var d = document.getElementById('app').contentDocument; var b = d && d.getElementById('bottom_button_home');
+          if (b && d.getElementById('content').className.indexOf('hidden') === -1) b.click(); } catch (e) {}
+  });
+
+  // PWA: offline support + install button.
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(function () {});
+  var deferred = null, btn = document.getElementById('installBtn');
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; btn.hidden = false; });
+  btn.addEventListener('click', function () { if (!deferred) return; deferred.prompt(); deferred.userChoice.finally(function () { deferred = null; btn.hidden = true; }); });
+  window.addEventListener('appinstalled', function () { btn.hidden = true; });
+</script>
+</body>
+</html>

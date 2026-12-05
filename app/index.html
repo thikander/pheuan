@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <link href="style.css" rel="stylesheet" type="text/css" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3b9880">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pheuan">
+
+<title>Pheuan</title>
+<link href="app.css" rel="stylesheet" type="text/css">	
+	</head>
+<body >
+<div id="container">
+    <div id="title" class="top_bar">
+        <table class="top_table">
+            <tr>
+                <td id="title_buttons_left" class="top_button">
+					<a id="back" href="#" class="button hidden"></a>
+					<a id="home_camera_button" href="#" class="button camera_button hidden"><img src="images/icon_photo_camera.png" /></a>   
+                	<a id="user_top_button_log_out" href="#" class="button hidden"></a>
+					<a id="photo_albums_camera_button" href="#" class="button camera_button hidden"><img src="images/icon_photo_camera.png" /></a>		
+					<a id="photos_back" href="#" class="button hidden"></a>
+					<a id="device_photos_back" href="#" class="button hidden"></a>
+					<a id="inbox_back" href="#" class="button hidden"></a>
+					<a id="inbox_compose_button" href="#" class="button button_new_mail hidden"><img src="images/icon_new_mail.png" /></a>
+                </td>
+                <td class="top_title"><a id="title_about_btn" class="brand_title" href="#"></a></td>
+                <td id="title_buttons_right" class="top_button">
+					<a id="login_exit_button" class="button button_red hidden" href="#"></a>             	
+					<a id="home_exit_button" class="button button_red hidden" href="#"></a>             	
+					<a id="user_top_button_exit" class="button button_red hidden" href="#"></a>             	
+					<a id="friends_exit_button" class="button button_red hidden" href="#"></a>             	
+					<a id="photos_exit_button" class="button button_red hidden" href="#"></a>             	
+					<a id="inbox_exit_button" class="button button_red hidden" href="#"></a>             	
+					<a id="photos_camera_button" href="#" class="button camera_button hidden"><img src="images/icon_photo_camera.png" /></a>
+					<a id="device_photos_camera_button" href="#" class="button camera_button hidden"><img src="images/icon_photo_camera.png" /></a>
+                </td>
+            </tr>
+        </table> 
+    </div>
+	<div id="static_loading_screen">
+		<table class="static_loading_screen">
+			<tr>
+				<td>
+					<div class="text">
+						<img src="images/splash_logo.png" class="static_fb_logo" />
+						<span id="static_loading_screen_text">Pheuan keeps you close to your friends</span>	
+					</div>
+					<div class="map">
+						<img src="images/splash_map.png" />
+					</div>						
+				</td>
+			</tr>
+		</table>
+	</div>
+    <div id="login" class="hidden">
+		<table class="static_loading_screen">
+			<tr>
+				<td style="height: 190px;">        
+			        <center>
+				         <div id="welcome">
+						<img src="images/splash_logo.png" alt="" class="welcome_logo" />
+						<div class="welcome_text">Pheuan</div>
+						<div class="welcome_sub">A sample social app, no account needed</div>
+						<a href="#" class="button button_wide" id="login_login_button">Enter</a>
+					</div>               
+			         </center>
+				</td>
+			</tr>
+			<tr>
+				<td style="vertical-align: top; padding-top: 7px;">
+						<div class="text">
+							<img src="images/splash_logo.png" class="static_fb_logo"/>
+							<span id="startup_text_vertical"></span>	
+						</div>
+						<div class="map">
+							<img src="images/splash_map.png" />
+						</div>						
+				</td>
+			</tr>
+		</table>
+    </div> 
+	<div id="content">
+	    <div id="home" class="hidden">
+            <div id="notifications_container" class="notifications_container hidden">
+                <div style="display: inline-block; position: relative;">	
+                    <a id="home_notify_inbox" href="#" class="notification_number first"><b class="bl ntfc"></b><span class="inbox"></span></a>                
+                    <a id="home_notify_pokes" href="#" class="notification_number"><span class="pokes"></span></a>
+                    <a id="home_notify_requests" href="#" class="notification_number"><span class="requests"></span></a>
+                    <a id="home_notify_close" href="#" class="close_notifications_container">
+                    	<b class="br ntfc"></b>
+	                	<span class="close_notifications"></span>
+    	            </a> 
+                </div>
+    		</div>            
+            <div id="notifications_pulldown" class="notifications_pulldown hidden">
+            	<a id="notifications_pulldown_btn" href="#" class="pulldown_button"></a>
+    		</div>            
+            <div class="clear"></div>
+            <div id="home_tabs_positioner" class="tabs_arrows_container">	
+				<a id="home_tabs_left" class="tab_pagination" href="#"></a>
+		        <div id="home_tabs" class="tabs">						
+		            <a href="#" id="home_tab_news" class="tab first"></a> 
+		            <a href="#" id="home_tab_events" class="tab"></a> 
+		        </div>    
+				<a id="home_tabs_right" class="tab_pagination" href="#"></a>
+	            <div class="hide_scroller"></div>
+            </div>
+            <div class="clear"></div>
+			 <div id="home_news" class="hidden">
+			 </div>
+			 <div id="home_events" class="hidden">
+			 </div>
+			<div class="center">
+		       	<div id="home_loader" class="inline_loader hidden">
+		       		<div class="loader_img"><img src='images/loader.gif' /></div>
+					<div id="home_loader_text" class="loader_text"></div>
+				</div>
+			</div>
+	     </div> 
+		<div id="friend_requests" class="hidden">
+			<div class="clear"></div>
+			<div id="friend_requests_title" class="top_subtitle"></div>
+			<ul id="friends_requests_list" class="ul_list">
+			</ul>
+			<div class="center hide_border">
+		       	<div id="friend_requests_loader" class="inline_loader hidden">
+		       		<div class="loader_img"><img src='images/loader.gif' /></div>
+					<div id="friend_requests_loader_text" class="loader_text"></div>
+				</div>
+			</div>
+			<br />
+		</div> 
+		<div id="pokes" class="hidden">
+			<div class="clear"></div>
+			<div id="pokes_top_subtitle" class="top_subtitle"></div>
+			<ul id="pokes_list" class="ul_list pokes">
+			</ul>
+			<div class="center hide_border">
+		       	<div id="pokes_list_loader" class="inline_loader hidden">
+		       		<div class="loader_img"><img src='images/loader.gif' /></div>
+					<div id="pokes_list_loader_text" class="loader_text"></div>
+				</div>
+			</div>
+			<br />
+		</div> 
+		<div id="event_description" class="hidden">
+	        <div class="user_user_portfolio event">
+	            <table class="user_data">
+	                <tr>
+	                    <td class="user_image" rowspan="3">
+	                        <img id="event_description_image" src="images/s_default.jpg" />
+	                    </td>
+	                    <td style="vertical-align: top;">
+	                        <table>
+	                            <tr>
+	                                <td id="event_description_title" class="user_name"></td>
+	                            </tr>
+	                            <tr>
+	                                <td id="event_description_tagline" class="user_status"></td>
+	                            </tr>
+	                        </table>
+	                    </td>
+	                </tr>
+	            </table>
+	            <div class="clear">
+	            </div>
+	        </div>
+            <span id="event_table_info_title" class="ul_title"></span>
+			<ul id="event_description_info" class="ul_list no_arrow">
+            </ul>
+            <span id="event_table_info_title_rsvp" class="ul_title"></span>
+            <ul class="ul_list no_arrow">
+                <li id="event_description_avail">
+                </li>
+                <li>
+                    <div class="cell event_description" style="text-align: center;">
+                        <a id="event_description_attending" href="#" class="button button_wide"></a><br />
+						<a id="event_description_maybe_attending" href="#" class="button button_wide"></a><br />
+                        <a id="event_description_not_attending" href="#" class="button button_wide"></a><br />
+                    </div>
+                </li>
+                <li id="event_add_to_calendar_li" >
+                    <div class="cell" style="text-align: center;">
+						<div id="event_description_add_event_info"  class="data_label_value" style="font-size: 14px; padding: 5px;"></div>
+                        <a id="event_description_add_calendar" href="#" class="button button_wide"></a>
+                    </div>
+                </li>
+            </ul>
+            <span id="event_description_table_info" class="ul_title"></span>
+			<ul class="ul_list no_arrow">
+                <li>
+	                <div id="event_description_description" class="event_desc cell"></div>
+                </li>
+			</ul>
+	  		<br />
+		</div> 
+        <div id="user" class="hidden">
+			<div id="user_user_portfolio" class="user_user_portfolio" style="overflow: hidden; position: relative; left: 0; width: 100%">
+				<div id="activity_scroller" style="overflow: hidden; display: table; ">
+				<div id="friend_controls" class="friend_controls">
+					<div id="friends_controls_back" class="friends_controls_back n">
+						<div class="control_panel" style="float: left; width: 272px; margin-top: 4px; margin-left:46px; ">
+							<b class="tl cp"></b>
+							<b class="tr cp"></b>
+							<a id="send_message_button" class="table_button" href="#"><span id="user_control_panel_message" class="control_panel_msg"></span></a>
+							<a id="poke_button" class="table_button" style="border-left:1px solid #d8dfea; margin-left: -1px;" href="#"><span id="user_control_panel_poke" class="control_panel_poke"></span></a>
+							<a id="call_button" class="table_button long" href="#"><span id="user_control_panel_call" class="control_panel_call"></span></a>
+							<b class="bl cp"></b>
+							<b class="br cp"></b>
+						</div>
+						<div class="clear"></div>
+					</div>
+	            </div>                      
+				<div id="me_controls" class="me_controls">
+				 	<a id="user_data_clicker" href="#">
+					 	<div id="user_user_portfolio_data" class="user_data">
+                        	<img id="user_image_picture" src="images/profile_default.png" class="user_img" />
+							<h2 id="user_name" class="user_name"></h2> 
+		                    <h3 id="user_status" class="user_status"></h3> 
+							<h4 id="user_status_time" class="user_status_time"></h4> 
+			            	<div class="clear"></div>
+						</div>
+				    </a>			
+  			    </div>
+				</div>
+			 </div>
+			<div id="user_tabs_positioner" class="tabs_arrows_container">
+				<a id="user_tabs_left" class="tab_pagination" href="#"></a>
+				<div id="user_tabs" class="tabs">
+				    <a href="#" id="user_tab_wall" class="tab first"></a>
+				    <a href="#" id="user_tab_info" class="tab"></a>
+				    <a href="#" id="user_tab_photos" class="tab last hidden"></a> 
+				</div>
+				<a id="user_tabs_right" class="tab_pagination" href="#"></a>
+				<div class="hide_scroller"></div>
+			</div>	        
+			<div class="clear"></div>
+			<div class="center" style="margin-bottom: 10px;">
+				<a id="write_on_wall_button" href="#" class="control_panel_button" style="padding: 0px;">             	
+	                 <div class="control_panel" style="width: 200px;">
+						<b class="tl wb"></b>
+						<b class="tr wb"></b>
+						<span id="user_write_on_wall_text" class="control_panel_wall"></span>
+						<b class="bl wb"></b>
+						<b class="br wb"></b>
+	                </div>
+				</a>
+			</div>
+			<div id="user_profile_wall" class="hidden">
+			</div> 
+			<div id="user_profile_info" class="hidden">
+			</div> 
+			<div id="user_profile_photos" class="hidden">
+			</div> 
+			<div class="center">
+		       	<div id="user_profile_loader" class="inline_loader hidden">
+		       		<div class="loader_img"><img src='images/loader.gif' /></div>
+					<div id="user_loader_text" class="loader_text"></div>
+				</div>
+			</div>
+        </div> 
+        <div id="user_not_visible" class="hidden">
+	         <div id="user_not_visible_info">
+	         	<div class="user_image" style="float:left;">
+	            	<img id="user_not_visible_photo" src="images/profile_default.png" />
+	            </div>
+	         	<div id="user_not_visible_name" class="user_name" style="float:left; padding-left:7px;"></div>
+	            <div class="clear"></div>
+				<div id="user_not_visible_message" class="user_not_visible_message"></div>
+				<center id="user_not_visible_controls">
+					<div class="user_not_visible_controls_holder" style="display:inline-block;">
+						<div class="control_panel" style="float: left; width: 272px; margin-top: 4px; margin-left:46px; ">
+							<b class="tl cp"></b>
+							<b class="tr cp"></b>
+							<a id="not_visible_add_as_friend" class="table_button long" style="border: none;" href="#"><span id="control_panel_add_friend_text" class="control_panel_add_friend"></span></a>
+							<a id="not_visible_send_message_button" class="table_button long" href="#"><span id="control_panel_send_message_text" class="control_panel_msg"></span></a>
+							<b class="bl cp"></b>
+							<b class="br cp"></b>
+						</div>
+					</div>
+				</center>     
+	         </div> 
+		</div> 
+	    <div id="friends" class="hidden">
+			<div class="search_container">
+				<b class="tl"> </b>
+				<b class="tr"> </b>
+				<input id="friends_search_input" class="search_input"/>
+				<a href="#" id="friends_search_clear_input" class="button_x" style="padding: 9px 8px 9px 8px;"></a>
+				<b class="bl"> </b>
+				<b class="br"> </b>				
+			</div>
+            <div id="friends_tabs_positioner" class="tabs_arrows_container">	
+				<a id="friends_tabs_left" class="tab_pagination" href="#"></a>
+				<div id="friends_tabs" class="tabs">                
+					<a href="#" id="friendsStatusTab" class="tab first activated"></a>
+					<a href="#" id="friendsPhonebookTab" class="tab"></a>
+					<a href="#" id="friendsEveryOneTab" class="tab"></a>
+					<a href="#" id="friendsFindTab" class="tab last"></a>
+				</div>   
+				<a id="friends_tabs_right" class="tab_pagination right_arrow" href="#"></a>				
+				<div class="hide_scroller"></div>                
+            </div>	
+			<div class="clear"></div>   
+	        <center>
+		        <div id="friends_phone_book" class="hidden"></div>
+				<div id="friends_status_list" class="hidden"></div>
+				<div id="friends_every_one" class="hidden"></div>
+				<div id="friends_find" class="hidden"></div>
+				<center id="friendsSummary" class="hidden"></center>	       	
+	       		 <ul id="friends_content" class="ul_list no_topbg">                        
+		         </ul>
+		       	<div id="friends_content_loader" class="inline_loader hidden">
+		       		<div class="loader_img"><img src='images/loader.gif' /></div>
+					<div id="friends_content_loader_text" class="loader_text"></div>
+				</div>
+				<table class="pagination_table hidden" id="friendsPaginationTable">
+					<tr>
+						<td class="prev">
+							<a href="#" class="button" id="friendsPrevPage"></a>
+						</td>
+						<td class="pages" id="paginationPageText">						
+						</td>
+						<td class="next">
+							<a href="#" class="button" id="friendsNextPage"></a>
+						</td>					
+					</tr>
+				</table>
+			</center>
+	    </div>  
+	     <div id="photos" class="hidden">
+	        <div  id="photos_title" class="top_subtitle">
+	        </div>
+	        <div id="photos_container" class="photos_container">
+	        </div>
+	        <center>	
+	       		<div id="photos_loader" class="inline_loader hidden">
+		       		<div class="loader_img"><img src='images/loader.gif' /></div>
+					<div id="photos_loader_text" class="loader_text"></div>
+				</div>
+				<table class="pagination_table" id="photos_pagination_table">
+					<tr>
+						<td class="prev">
+							<a href="#" class="button" id="photos_prev_page"></a>
+						</td>
+						<td class="pages" id="photos_page_text">
+							Page 1 of 3						
+						</td>
+						<td class="next">
+							<a href="#" class="button" id="photos_next_page"></a>
+						</td>					
+					</tr>
+				</table>
+			</center>
+	    </div> 
+	     <div id="photo_albums" class="hidden">  			 
+	        <div id="photo_albums_title" class="top_subtitle">
+	        </div>
+    		<div class="clear"></div>
+       		<ul id="photo_albums_content" class="ul_list table_albums" >                               
+            </ul>
+			<div class="center hide_border">
+	       		<div id="photo_albums_loader" class="inline_loader hidden">
+		       		<div class="loader_img"><img src='images/loader.gif' /></div>
+					<div id="photo_albums_loader_text" class="loader_text"></div>
+				</div>
+			</div>
+			<br />
+		</div>
+	     <div id="device_photos" class="hidden">	        
+	        <div id="device_photos_top_subtitle_text" class="top_subtitle">
+	        </div>
+	        <div class="photos_container" id="device_photos_container">
+	        </div>
+	    	<div class="clear"></div> 
+	    	<center>	
+				<table class="pagination_table hidden" id="devicePhotosPaginationTable">
+					<tr>
+						<td class="prev">
+							<a href="#" class="button" id="devicePhotosPrevPage"></a>
+						</td>
+						<td class="pages" id="devicePhotosPageText">					
+						</td>
+						<td class="next">
+							<a href="#" class="button" id="devicePhotosNextPage"></a>
+						</td>					
+					</tr>
+				</table>
+			</center>
+	    </div> 	
+		<div id="compose" class="hidden">
+			<div id="compose_top_subtitle_text" class="top_subtitle">
+	        </div>
+			<center>
+				<table class="compose_msg" >					
+					<tr>
+						<td colspan="2" class="drop_down_container">
+							<div id="choose_friend_list" class="choose_friend hidden">	
+							</div>	
+						</td>						
+					</tr>
+					<tr>
+						<td id="compose_label_to_text" class="compose_label"></td>
+						<td class="compose_input">
+							<table id="table_compose_user_list" class="to_list" >
+								<tr>
+									<td style="width: 100%; padding-bottom: 5px;">
+										<input id="compose_to" type="text" />
+									</td>
+									<td style="padding-bottom: 5px;">
+										<a id="button_compose_adduser" href="#" class="button_plus" style="margin: 0 0 0 5px;"></a>
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="2"></td>
+					</tr>	
+					<tr>
+						<td id="compose_label_subject_text" class="compose_label"></td>
+						<td class="compose_input"><input id="compose_subject" type="text" /></td>
+					</tr>
+					<tr>
+						<td id="compose_label_message_text" class="compose_label" colspan="2"></td>
+					</tr>
+					<tr>
+						<td class="compose_input" colspan="2"><textarea id="compose_message"></textarea></td>						
+					</tr>
+					<tr>
+						<td class="center" colspan="2" style="padding-bottom:10px;"><a href="#" id="btn_compose_send" class="button button_middle"></a></td>
+					</tr>
+				</table>
+			</center>
+		</div>	
+		<div id="inbox" class="hidden">
+            <div id="inbox_tabs_positioner" class="tabs_arrows_container">	
+				<a id="inbox_tabs_left" class="tab_pagination" href="#"></a>
+				<div id="inbox_tabs" class="tabs">
+					<a id="inbox_tab_inbox" href="#" class="tab first"></a>
+					<a id="inbox_tab_sent" href="#" class="tab last"></a>
+				</div>      
+				<a id="inbox_tabs_right" class="tab_pagination" href="#"></a>
+                <div class="hide_scroller"></div>
+            </div>
+            <div class="clear"></div>
+			<ul id="inbox_message_table" class="ul_list">
+			</ul>
+			<div class="center hide_border">
+		       	<div id="inbox_loader" class="inline_loader hidden">
+		       		<div class="loader_img"><img src='images/loader.gif' /></div>
+					<div id="inbox_loader_text" class="loader_text"></div>
+				</div>
+			</div>
+			<br />
+		</div> 
+    <div id="conversation" class="hidden">
+		<div id="conversation_content">
+		</div>
+		<div class="center">
+	       	<div id="conversation_loader" class="inline_loader hidden">
+	       		<div class="loader_img"><img src='images/loader.gif' /></div>
+				<div id="conversation_loader_text" class="loader_text"></div>
+			</div>
+		</div>
+    </div>  
+    <div id="comments" class="hidden">
+		 <div id="comments_content">
+		 </div>
+		<div class="center">
+	       	<div id="comments_loader" class="inline_loader hidden">
+	       		<div class="loader_img"><img src='images/loader.gif' /></div>
+				<div id="comments_loader_text" class="loader_text"></div>
+			</div>
+		</div>
+    </div>  	
+   	</div> 
+    <div id="about" class="about hidden">
+    	<div class="top_bar">
+        <table class="top_table">
+            <tr>
+                <td class="top_button">
+					<a id="about_back" href="#" class="button"></a>
+                </td>
+                <td class="top_title"><div class="brand_title"></div></td>
+                <td class="top_button"></td>
+            </tr>
+        </table> 
+		</div>
+       	<div id="about_top_subtitle" class="top_subtitle">
+		</div>
+        <div id="about_version" class="heading"></div>  
+        <div class="text">
+        </div>
+    </div>        
+  <div id="new_notifications" class="new_notifications">
+		<div class="new_notification_container new_mail"><div id="notifications_new_mail" class="new_notification"></div></div>
+    	<div class="new_notification_container new_pokes"><div id="notifications_new_poke" class="new_notification"></div></div>
+        <div class="new_notification_container new_friend_requests"><div id="notifications_new_req" class="new_notification"></div></div>
+    </div>
+  <div id="buttons_bottom" class="buttons_bottom hidden">
+		<div class="button_container"><a href="#" class="bottom_button" id="bottom_button_home"></a></div>
+        <div class="separator"></div>
+		<div class="button_container"><a href="#" class="bottom_button" id="bottom_button_user"></a></div>
+        <div class="separator"></div>
+		<div class="button_container"><a href="#" class="bottom_button" id="bottom_button_friends"></a></div>
+        <div class="separator"></div>
+		<div class="button_container"><a href="#" class="bottom_button" id="bottom_button_photos"></a></div>
+        <div class="separator"></div>
+		<div class="button_container"><a href="#" class="bottom_button" id="bottom_button_inbox_empty"></a></div>
+        <div id="inbox_mail" class="hidden"><a href="#">999</a></div>
+    </div> 
+	<div id="pop_up" class="pop_up center hidden">
+        <div class="center">   
+	         <div id="pop_up_positioner" class="table_pop_up" cellspacing="0">
+				<b class="tl popup"></b>
+				<b class="tr popup"></b>
+				<div class="row popup t"></div>
+				<div class="row popup l"></div>
+				<div id="pop_up_content_row" class="content"></div>
+				<div class="row popup r"></div>
+				<div class="row popup b"></div>
+				<b class="bl popup"></b>
+				<b class="br popup"></b>	         
+	         </div>   
+         </div>           
+    </div>
+	<div id="photo_view" class="photo_view hidden">
+	        <div id="photo_view_portrait_title_bar" class="photo_view_portrait_top hidden">
+	            <table>
+	                <tr>
+	                    <td class="button_container"><a id="photo_view_portrait_back" href="#" class="button button_middle"></a></td>
+	                    <td></td>
+	                    <td class="button_container"><a id="photo_view_portrait_tags" href="#" class="button button_middle"></a></td>
+	                </tr>
+	            </table>        
+	        </div>
+			<table id="photo_view_photo_viewer_content" class="photo_view_container">
+			</table>
+	        <div id="photo_view_portrait_controls" class="portrait_controls hidden">            
+	            <table>
+	                <tr>
+	                    <td class="button_container"><a id="photo_view_portrait_prev" href="#" class="photo_view_button_arrow photo_view_left_arrow"></a></td>
+	                    <td>
+	                    	<div id="photo_view_portrait_title_container" class="image_title_portrait hidden">
+	                    		<div id="photo_view_portrait_title_more" class="image_title_more_text hidden"></div>
+								<div id="photo_view_portrait_title" class="image_title_portrait_text"></div>
+	                    	</div>
+						</td>
+	                    <td class="button_container"><a id="photo_view_portrait_next" href="#" class="photo_view_button_arrow photo_view_right_arrow"></a></td>
+	                </tr>
+	            </table>  
+	        </div>  
+        	<div id="photo_view_landscape_title_container" class="image_title_landscape hidden">
+        		<div id="photo_view_landscape_title_more" class="image_title_more_text hidden"></div>
+				<div id="photo_view_landscape_title" class="photo_view_landscape_title_text"></div>
+        	</div>
+	        <div id="photo_view_landscape_controls" class="landscape_controls hidden">
+	            <a id="photo_view_landscape_back" href="#" class="button button_middle"></a>
+	            <a id="photo_view_landscape_tags" href="#" class="button button_middle"></a>
+	            <div class="arrows">
+	                <a id="photo_view_landscape_prev" href="#" class="photo_view_button_arrow_landscape photo_view_left_arrow"></a>
+	                <a id="photo_view_landscape_next" href="#" class="photo_view_button_arrow_landscape photo_view_right_arrow"></a>
+	            </div>
+	        </div>
+	</div>		
+    <div id="photo_upload" class="photo_upload hidden">
+    	<div class="photo_upload_controls_top">
+        	<a id="photo_upload_cancel" href="#" class="button button_middle gray" style="height: 38px; padding-top: 19px;"></a>
+		</div>			
+		<table id="photo_upload_photo_viewer_content" class="photo_view_container">
+		</table>
+		<img id="photo_upload_tapper" src="images/tag_tapper.png" class="tap hidden">
+		<div id="photo_upload_add_tag_popup" class="pop_up pop_up_add_tag hidden">
+		    <div class="center">
+		      <div class="table_pop_up" >
+				<b class="tl popup"></b>
+				<b class="tr popup"></b>
+				<div class="row popup t"></div>
+				<div class="row popup l"></div>
+		        <div class="content">
+					<div id="popup_type_name_text" class="pop_up_title" style="padding:4px;"></div>
+					<input id="photo_upload_tag_text" type="text" />					
+					<div id="dialog_text" class="dialog_text"></div>
+                	<div class="add_tag_ul_container">
+	                    <ul id="photo_upload_friends_content" class="add_tag_friend_list">
+	                    </ul>
+						<center>
+					       	<div id="photo_upload_friends_progress" class="inline_loader hidden">
+					       		<div class="loader_img"><img src='images/loader.gif' /></div>
+								<div id="photo_upload_friends_progress_text" class="loader_text"></div>
+							</div>
+						</center>
+                    </div>
+					<div>
+						<a id="photo_upload_tag_add" href="#" class="button button_wide"></a>
+					</div>
+					<div>
+						<a id="photo_upload_tag_cancel" href="#" class="button button_wide light"></a>
+					</div>
+				</div>
+				<div class="row popup r"></div>
+				<div class="row popup b"></div>
+				<b class="bl popup"></b>
+				<b class="br popup"></b>	         
+		      </div>
+		    </div>      
+		  </div>	 
+		<div id="photo_upload_tap_message" class="add_tag_notify"></div>
+    	<div id="photo_upload_controls" class="photo_upload_controls">
+			<a id="photo_upload_upload" href="#" class="button button_wide" style="height: 36px; padding-top: 20px; margin-left:15px;"></a>
+		</div>			
+	</div>	
+    <div id="blank" class="blank hidden">
+	</div>
+</div>
+<script src="strings-en.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
